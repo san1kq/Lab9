@@ -1,0 +1,165 @@
+#define _CRT_SECURE_NO_WARNINGS
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+#include <locale.h>
+
+#define ROW 9
+#define TABLE_ROWS 5
+
+// Задание 1.1
+void task1_pythagoras(void)
+{
+    int row, col;
+    printf("\n--- Задание 1.1: Левый нижний треугольник таблицы Пифагора ---\n\n");
+    for (row = 1; row <= ROW; ++row)
+    {
+        for (col = 1; col <= row; ++col)
+        {
+            printf("%5d", col * row);
+        }
+        printf("\n");
+    }
+}
+
+// Задание 1.2 (Вариант 9)
+void task1_table_var9(void)
+{
+    int row, col;
+    printf("\n--- Задание 1.2 (Вариант 9): Числовая таблица ---\n\n");
+    for (row = 1; row <= TABLE_ROWS; ++row)
+    {
+        for (col = 1; col <= TABLE_ROWS - row + 1; ++col)
+        {
+            printf("%-5d", row * 5);
+        }
+        printf("\n");
+    }
+}
+
+// Задание 2 (Вариант Б, №9): Сумма четных цифр числа (исключая последнюю) в цикле do-while
+void task2_digits_var9(void)
+{
+    char choice;
+    printf("\n--- Задание 2 (Вариант Б, №9): Разложение числа на цифры ---\n");
+
+    do
+    {
+        long long n, temp;
+        int sum = 0;
+
+        printf("\nВведите целое число: ");
+        scanf("%lld", &n);
+
+        if (n < 0)
+        {
+            n = -n;
+        }
+
+        temp = n / 10; // исключаем последнюю цифру
+
+        while (temp > 0)
+        {
+            int digit = (int)(temp % 10);
+            if (digit % 2 == 0)
+            {
+                sum += digit;
+            }
+            temp /= 10;
+        }
+
+        printf("Сумма четных цифр (исключая последнюю): %d\n", sum);
+        printf("Продолжить? (Да - y, нет - n): ");
+        scanf(" %c", &choice);
+    } while (choice != 'n' && choice != 'N');
+}
+
+// Домашнее задание (Вариант 9): N случайных вещественных чисел от -100 до 100
+void homework_var9(void)
+{
+    int repeat;
+    printf("\n--- Домашнее задание (Вариант 9): Случайные вещественные числа ---\n");
+
+    do
+    {
+        int n, i;
+        int pos = 0, neg = 0;
+
+        printf("\nВведите количество чисел N: ");
+        scanf("%d", &n);
+
+        if (n <= 0)
+        {
+            printf("Количество чисел должно быть больше 0.\n");
+        }
+        else
+        {
+            printf("Сгенерированные числа:\n");
+            for (i = 0; i < n; ++i)
+            {
+                double num = -100.0 + ((double)rand() / RAND_MAX) * 200.0;
+                printf("%.2f ", num);
+
+                if (num > 0)
+                {
+                    pos++;
+                }
+                else if (num < 0)
+                {
+                    neg++;
+                }
+            }
+
+            printf("\nПоложительных чисел: %d\n", pos);
+            printf("Отрицательных чисел: %d\n", neg);
+        }
+
+        printf("Продолжить? (Да - любое число, Нет - 0): ");
+        scanf("%d", &repeat);
+    } while (repeat != 0);
+}
+
+int main(void)
+{
+    int menu;
+    setlocale(LC_ALL, "Russian");
+    srand((unsigned int)time(NULL));
+
+    do
+    {
+        printf("\n================ Лабораторная работа №9 (Вариант 9) ================\n");
+        printf("1 - Задание 1.1: Левый нижний треугольник таблицы Пифагора\n");
+        printf("2 - Задание 1.2: Печать числовой таблицы\n");
+        printf("3 - Задание 2: Сумма четных цифр числа (исключая последнюю)\n");
+        printf("4 - Домашнее задание: Подсчет положительных и отрицательных чисел\n");
+        printf("0 - Выход\n");
+        printf("Выберите пункт меню: ");
+        scanf("%d", &menu);
+
+        switch (menu)
+        {
+        case 1:
+            task1_pythagoras();
+            break;
+        case 2:
+            task1_table_var9();
+            break;
+        case 3:
+            task2_digits_var9();
+            break;
+        case 4:
+            homework_var9();
+            break;
+        case 0:
+            printf("Выход из программы.\n");
+            break;
+        default:
+            printf("Неверный пункт меню. Попробуйте снова.\n");
+            break;
+        }
+    } while (menu != 0);
+
+    system("pause");
+    return 0;
+}
